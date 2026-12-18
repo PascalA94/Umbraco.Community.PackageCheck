@@ -2,6 +2,11 @@
 
 All notable changes to Umbraco Package Check are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.3] - 2026-12-17
+
+### Changed
+- Umbraco 19 row in the versions table is now final: released 2026-12-10, a short-term-support release, end of life 2027-12-10 (from Umbraco's published support dates). `--target 19` and the stale-release check use these dates.
+
 ## [0.1.2] - 2026-11-17
 
 ### Added

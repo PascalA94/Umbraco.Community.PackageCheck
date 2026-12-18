@@ -15,11 +15,11 @@ public class BundledDataTests
     }
 
     [Fact]
-    public async Task UmbracoVersions_Row19_IsUnreleased()
+    public async Task UmbracoVersions_Row19_IsReleasedStsWithItsEol()
     {
         var table = await new BundledUmbracoVersionsSource().GetTableAsync(CancellationToken.None);
         var row = table.Find(19)!;
-        Assert.Equal(("net11.0", false, null, null), (row.Tfm, row.Lts, row.Eol, row.Released));
+        Assert.Equal(("net11.0", false, new DateOnly(2027, 12, 10), new DateOnly(2026, 12, 10)), (row.Tfm, row.Lts, row.Eol, row.Released));
     }
 
     [Fact]

@@ -13,7 +13,7 @@ public sealed class CommunityOverrideSourceTests : IDisposable
 {
     private static readonly Uri Base = new("https://example.test/compat/releases/latest/download/");
     private readonly string _root = Directory.CreateTempSubdirectory("pc-community-").FullName;
-    private readonly FakeTimeProvider _clock = new(new DateTimeOffset(2026, 12, 10, 12, 0, 0, TimeSpan.Zero));
+    private readonly FakeTimeProvider _clock = new(new DateTimeOffset(2026, 12, 18, 12, 0, 0, TimeSpan.Zero));
     private readonly FixtureHttpHandler _handler = new(Path.Combine(Path.GetTempPath(), "pc-no-fixtures"), RecordMode.Replay);
     private readonly List<string> _warnings = [];
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
@@ -21,7 +21,7 @@ public sealed class CommunityOverrideSourceTests : IDisposable
     public void Dispose() => Directory.Delete(_root, recursive: true);
 
     private const string VersionsWith20 = """
-        { "checked": "2026-12-01", "majors": [
+        { "checked": "2026-12-18", "majors": [
           { "major": 13, "lts": true, "eol": "2026-12-14", "tfm": "net8.0" },
           { "major": 14, "lts": false, "eol": "2025-05-30", "tfm": "net8.0" },
           { "major": 15, "lts": false, "eol": "2025-11-14", "tfm": "net9.0" },
